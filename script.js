@@ -118,7 +118,6 @@
   var validators = {
     fullName: function (v) { return v.trim().length >= 3 ? "" : "Please enter your full name."; },
     phone: function (v) { return /^[6-9]\d{9}$/.test(v.trim()) ? "" : "Enter a valid 10-digit mobile number."; },
-    email: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) ? "" : "Enter a valid email address."; },
     vehicleModel: function (v) { return v.trim().length >= 2 ? "" : "Please enter your vehicle model."; },
     vehicleNumber: function (v) { return v.trim().length >= 4 ? "" : "Please enter your vehicle number."; },
     serviceType: function (v) { return v ? "" : "Please select a service."; },
@@ -130,7 +129,6 @@
   var fieldMap = {
     name: "fullName",
     phone: "phone",
-    email: "email",
     vehicleModel: "vehicleModel",
     vehicleNumber: "vehicleNumber",
     service: "serviceType",
