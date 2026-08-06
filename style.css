@@ -13,8 +13,8 @@
   --blue: #2563EB;
   --blue-dark: #1D4ED8;
   --blue-ink: #0B1B3A;
-  --orange: #F97316;
-  --orange-dark: #EA580C;
+  --orange: #1D4ED8;
+  --orange-dark: #1E40AF;
 
   --bg: #FFFFFF;
   --bg-soft: #F5F7FB;
@@ -86,8 +86,8 @@ p{ margin: 0; }
   white-space: nowrap;
 }
 .btn svg{ width: 18px; height: 18px; }
-.btn-primary{ background: var(--orange); color: #fff; box-shadow: 0 10px 24px rgba(249,115,22,0.32); }
-.btn-primary:hover{ background: var(--orange-dark); transform: translateY(-2px); box-shadow: 0 14px 30px rgba(249,115,22,0.4); }
+.btn-primary{ background: var(--orange); color: #fff; box-shadow: 0 10px 24px rgba(29,78,216,0.32); }
+.btn-primary:hover{ background: var(--orange-dark); transform: translateY(-2px); box-shadow: 0 14px 30px rgba(29,78,216,0.4); }
 .btn-outline{ background: transparent; color: var(--blue-ink); border-color: var(--line); }
 .btn-outline:hover{ border-color: var(--blue); color: var(--blue); transform: translateY(-2px); }
 .btn-ghost-light{ background: rgba(255,255,255,0.12); color: #fff; border-color: rgba(255,255,255,0.35); backdrop-filter: blur(6px); }
@@ -151,7 +151,7 @@ p{ margin: 0; }
 .hero{
   position: relative; padding-top: calc(var(--nav-h) + 64px); padding-bottom: 0;
   background: radial-gradient(1100px 520px at 82% -10%, rgba(37,99,235,0.10), transparent 60%),
-              radial-gradient(700px 420px at 10% 10%, rgba(249,115,22,0.08), transparent 55%),
+              radial-gradient(700px 420px at 10% 10%, rgba(29,78,216,0.08), transparent 55%),
               var(--bg);
   overflow: hidden;
 }
@@ -181,7 +181,7 @@ p{ margin: 0; }
   box-shadow: var(--shadow-lg); padding: 16px 20px; display: flex; align-items: center; gap: 12px;
   border: 1px solid var(--line); animation: float-card 5s ease-in-out infinite;
 }
-.gauge-card .ic{ width: 42px; height: 42px; border-radius: 10px; background: rgba(249,115,22,0.12); display: flex; align-items: center; justify-content: center; color: var(--orange); flex-shrink: 0; }
+.gauge-card .ic{ width: 42px; height: 42px; border-radius: 10px; background: rgba(29,78,216,0.12); display: flex; align-items: center; justify-content: center; color: var(--orange); flex-shrink: 0; }
 .gauge-card .ic svg{ width: 22px; height: 22px; }
 .gauge-card strong{ display: block; font-family: var(--font-mono); font-size: 0.95rem; }
 .gauge-card span{ font-size: 0.78rem; color: var(--muted); }
@@ -234,7 +234,7 @@ p{ margin: 0; }
 /* ---------- Booking form ---------- */
 .booking-wrap{ display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 0; background: #fff; border-radius: 24px; overflow: hidden; box-shadow: var(--shadow-lg); border: 1px solid var(--line); }
 .booking-side{ background: linear-gradient(165deg, var(--blue-ink), #14265a 60%, var(--blue-dark)); padding: 52px 44px; color: #fff; position: relative; overflow: hidden; }
-.booking-side::before{ content:""; position:absolute; width: 320px; height: 320px; border-radius: 50%; background: radial-gradient(circle, rgba(249,115,22,0.25), transparent 70%); top: -120px; right: -120px; }
+.booking-side::before{ content:""; position:absolute; width: 320px; height: 320px; border-radius: 50%; background: radial-gradient(circle, rgba(29,78,216,0.25), transparent 70%); top: -120px; right: -120px; }
 .booking-side h3{ font-size: 1.9rem; position: relative; }
 .booking-side p{ margin-top: 14px; color: #c4cee7; line-height: 1.7; position: relative; }
 .booking-list{ margin-top: 32px; display: flex; flex-direction: column; gap: 18px; position: relative; }
@@ -265,7 +265,7 @@ p{ margin: 0; }
 .why-grid{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
 .why-card{ padding: 32px 26px; border-radius: var(--radius); background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow-sm); transition: transform .3s ease, box-shadow .3s ease; }
 .why-card:hover{ transform: translateY(-6px); box-shadow: var(--shadow-md); }
-.why-ic{ width: 50px; height: 50px; border-radius: 12px; background: rgba(249,115,22,0.1); color: var(--orange-dark); display: flex; align-items: center; justify-content: center; margin-bottom: 16px; }
+.why-ic{ width: 50px; height: 50px; border-radius: 12px; background: rgba(37,99,235,0.1); color: var(--blue-dark); display: flex; align-items: center; justify-content: center; margin-bottom: 16px; }
 .why-ic svg{ width: 24px; height: 24px; }
 .why-card h3{ font-family: var(--font-body); font-weight: 700; font-size: 1.05rem; }
 .why-card p{ margin-top: 8px; font-size: 0.9rem; color: var(--muted); line-height: 1.6; }

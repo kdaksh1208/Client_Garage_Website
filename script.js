@@ -207,6 +207,15 @@
     ].join("\n");
   }
 
+  function isMobileDevice() {
+    return /Mobi|Android|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+  }
+
+  function buildWhatsAppUrl(body) {
+    var whatsappPhone = GARAGE_PHONE.replace(/^\+/, "");
+    return "https://wa.me/" + whatsappPhone + "?text=" + encodeURIComponent(body);
+  }
+
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     var result = validateForm();
@@ -216,8 +225,12 @@
       return;
     }
     var body = buildSmsBody(result.data);
-    var smsUrl = "sms:" + GARAGE_PHONE + "?body=" + encodeURIComponent(body);
-    window.location.href = smsUrl;
+    if (isMobileDevice()) {
+      var smsUrl = "sms:" + GARAGE_PHONE + "?body=" + encodeURIComponent(body);
+      window.location.href = smsUrl;
+    } else {
+      window.open(buildWhatsAppUrl(body), "_blank", "noopener");
+    }
   });
 
   resetBtn.addEventListener("click", function () {
