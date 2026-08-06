@@ -15,6 +15,7 @@
   /* ---------- Sticky nav shadow ---------- */
   var nav = document.getElementById("siteNav");
   function onScrollNav() {
+    if (!nav) return;
     if (window.scrollY > 12) nav.classList.add("scrolled");
     else nav.classList.remove("scrolled");
   }
@@ -24,18 +25,20 @@
   /* ---------- Mobile hamburger menu ---------- */
   var hamburger = document.getElementById("hamburger");
   var navLinks = document.getElementById("navLinks");
-  hamburger.addEventListener("click", function () {
-    var isOpen = navLinks.classList.toggle("open");
-    hamburger.classList.toggle("active", isOpen);
-    hamburger.setAttribute("aria-expanded", isOpen ? "true" : "false");
-  });
-  navLinks.querySelectorAll("a").forEach(function (a) {
-    a.addEventListener("click", function () {
-      navLinks.classList.remove("open");
-      hamburger.classList.remove("active");
-      hamburger.setAttribute("aria-expanded", "false");
+  if (hamburger && navLinks) {
+    hamburger.addEventListener("click", function () {
+      var isOpen = navLinks.classList.toggle("open");
+      hamburger.classList.toggle("active", isOpen);
+      hamburger.setAttribute("aria-expanded", isOpen ? "true" : "false");
     });
-  });
+    navLinks.querySelectorAll("a").forEach(function (a) {
+      a.addEventListener("click", function () {
+        navLinks.classList.remove("open");
+        hamburger.classList.remove("active");
+        hamburger.setAttribute("aria-expanded", "false");
+      });
+    });
+  }
 
   /* ---------- Scroll reveal animations ---------- */
   var revealEls = document.querySelectorAll(".reveal");
@@ -94,16 +97,18 @@
 
   /* ---------- Scroll-to-top button ---------- */
   var fabTop = document.getElementById("fabTop");
-  document.addEventListener(
-    "scroll",
-    function () {
-      fabTop.classList.toggle("show", window.scrollY > 500);
-    },
-    { passive: true }
-  );
-  fabTop.addEventListener("click", function () {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  });
+  if (fabTop) {
+    document.addEventListener(
+      "scroll",
+      function () {
+        fabTop.classList.toggle("show", window.scrollY > 500);
+      },
+      { passive: true }
+    );
+    fabTop.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
 
   /* ---------- Booking form validation + SMS handoff ---------- */
   var form = document.getElementById("bookingForm");
