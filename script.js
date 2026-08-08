@@ -110,10 +110,13 @@
     });
   }
 
-  /* ---------- Booking form validation + SMS handoff ---------- */
+  /* ---------- Booking form validation + EmailJS submit ---------- */
   var form = document.getElementById("bookingForm");
   var resetBtn = document.getElementById("resetForm");
-  var GARAGE_PHONE = "+919021777780";
+
+  if (typeof emailjs !== "undefined" && emailjs.init) {
+    emailjs.init({ publicKey: "JBswoKT6afGCdqvDE" });
+  }
 
   var validators = {
     fullName: function (v) { return v.trim().length >= 3 ? "" : "Please enter your full name."; },
@@ -184,41 +187,6 @@
     return hour12 + ":" + minutes + " " + suffix;
   }
 
-  function buildSmsBody(data) {
-    return [
-      "Hello,",
-      "",
-      "I would like to book a service at M.B. Motors.",
-      "",
-      "Name: " + data.fullName,
-      "",
-      "Phone: " + data.phone,
-      "",
-      "Vehicle: " + data.vehicleModel,
-      "",
-      "Vehicle Number: " + data.vehicleNumber,
-      "",
-      "Service Required: " + data.serviceType,
-      "",
-      "Preferred Date: " + formatDate(data.prefDate),
-      "",
-      "Preferred Time: " + formatTime(data.prefTime),
-      "",
-      "Problem Description: " + (data.issueDesc.trim() || "N/A"),
-      "",
-      "Thank you."
-    ].join("\n");
-  }
-
-  function isMobileDevice() {
-    return /Mobi|Android|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
-  }
-
-  function buildWhatsAppUrl(body) {
-    var whatsappPhone = GARAGE_PHONE.replace(/^\+/, "");
-    return "https://wa.me/" + whatsappPhone + "?text=" + encodeURIComponent(body);
-  }
-
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     var result = validateForm();
@@ -227,13 +195,37 @@
       if (firstInvalid) firstInvalid.focus();
       return;
     }
-    var body = buildSmsBody(result.data);
-    if (isMobileDevice()) {
-      var smsUrl = "sms:" + GARAGE_PHONE + "?body=" + encodeURIComponent(body);
-      window.location.href = smsUrl;
-    } else {
-      window.open(buildWhatsAppUrl(body), "_blank", "noopener");
+
+    if (typeof emailjs === "undefined") {
+      form.submit();
+      return;
     }
+
+    var templateParams = {
+      full_name: result.data.fullName,
+      phone_number: result.data.phone,
+      vehicle_model: result.data.vehicleModel,
+      vehicle_number: result.data.vehicleNumber,
+      service: result.data.serviceType,
+      preferred_date: formatDate(result.data.prefDate),
+      preferred_time: formatTime(result.data.prefTime),
+      description: result.data.issueDesc.trim() || "N/A"
+    };
+
+    emailjs.send("service_3e1a1qe", "template_qccmyif", templateParams)
+      .then(function () {
+        alert("Booking request sent successfully.");
+        form.reset();
+      }, function (error) {
+        alert("Failed to send booking request. Check the console for EmailJS details.");
+        console.error("EmailJS error:", error);
+        if (error && error.status) {
+          console.error("EmailJS status:", error.status);
+        }
+        if (error && error.text) {
+          console.error("EmailJS response text:", error.text);
+        }
+      });
   });
 
   resetBtn.addEventListener("click", function () {
